@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải Mã Sách Online - Chương Hai</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@600&family=Quicksand:wght@500&display=swap');
+
+        :root {
+            --paper: #f4ecd8;
+            --leather: #3d2b1f;
+            --ink: #1a1a1a;
+            --royal-red: #8b0000;
+            --gold: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            background: #121212;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 90vh;
+            background: var(--paper);
+            position: relative;
+            border: 12px solid var(--leather);
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.2);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .top-left { position: absolute; top: 10px; left: 10px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); width: 30px; height: 30px; }
+        .bottom-right { position: absolute; bottom: 10px; right: 10px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); width: 30px; height: 30px; }
+
+        .page { display: none; padding: 30px 20px; animation: pageIn 0.6s ease-out; }
+        @keyframes pageIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .header-title {
+            font-family: 'Cormorant Upright', serif;
+            font-size: 1.8rem;
+            color: var(--royal-red);
+            text-align: center;
+            border-bottom: 2px double var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: linear-gradient(to right, #e2d1b0, #f4ecd8);
+            border: 1px solid var(--gold);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .menu-item:hover { transform: scale(1.02); background: var(--gold); color: white; }
+
+        .so-văn-bản {
+            width: 100%;
+            border: none;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid var(--ink);
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 10px;
+            margin-top: 10px;
+            resize: none;
+            outline: none;
+        }
+
+        .ink-reveal {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(139, 0, 0, 0.05);
+            border-radius: 10px;
+            color: var(--royal-red);
+            font-style: italic;
+            animation: inkSpread 1s ease-in;
+        }
+        @keyframes inkSpread { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+
+        .btn-action {
+            background: var(--royal-red);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 0 #5a0000;
+        }
+
+        .quiz-card { background: white; padding: 15px; border-radius: 10px; border: 1px solid var(--gold); margin-bottom: 20px; }
+        .quiz-option { background: #fdfdfd; border: 1px solid #ccc; padding: 12px; margin: 8px 0; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        
+        .correct { background: #d4edda !important; border-color: #28a745 !important; animation: bounce 0.4s; }
+        .wrong { background: #f8d7da !important; border-color: #dc3545 !important; animation: shake 0.3s; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="top-left"></div>
+    <div class="bottom-right"></div>
+
+    <div id="splash" class="page" style="display: block; text-align: center; padding-top: 100px;">
+        <div style="font-size: 4rem; color: var(--gold); margin-bottom: 20px;">📜</div>
+        <h1 class="header-title" style="border:none">GIẢI MÃ SÁCH ONLINE</h1>
+        <p style="letter-spacing: 2px; font-weight: bold;">CHƯƠNG HAI</p>
+        <button class="btn-action" onclick="nav('menu', 'start')">KHAI KINH HIỂN CHÍ</button>
+    </div>
+
+    <div id="menu" class="page">
+        <h2 class="header-title">Chương Hai: Tiểu sử của Lê Quý Đôn</h2>
+        <div class="menu-item" onclick="nav('lesson', 'flip')">
+            <span style="font-size: 1.5rem; margin-right: 15px;">✒️</span>
+            <b>Mục 1: Giải nghĩa câu hỏi</b>
+        </div>
+        <div class="menu-item" onclick="nav('exercise', 'flip')">
+            <span style="font-size: 1.5rem; margin-right: 15px;">🏹</span>
+            <b>Mục 2: Luyện tập khảo hạch</b>
+        </div>
+    </div>
+
+    <div id="lesson" class="page">
+        <button onclick="nav('menu', 'flip')" style="background:none; border:none; color:var(--gold); cursor:pointer; font-weight:bold;">◀ Quay lại</button>
+        <h3 style="color:var(--royal-red); text-align:center;">GIẢI MÃ TRI THỨC</h3>
+        
+        <p><b>Câu một: Trình bày tiểu sử của Lê Quý Đôn?</b></p>
+        <textarea class="so-văn-bản" rows="3" placeholder="Ghi chép tại đây..."></textarea>
+        <button class="btn-action" onclick="reveal('ans1')">HIỆN ĐÁP ÁN</button>
+        <div id="ans1" class="ink-reveal">
+            <b>Đáp án:</b> Lê Quý Đôn (1726 - 1784), hiệu Quế Đường, quê làng Diên Hà, tỉnh Thái Bình. Ông là nhà bác học lớn nhất Việt Nam thời phong kiến, đỗ Bảng nhãn năm 1752 và từng giữ nhiều chức quan trọng yếu.
+        </div>
+
+        <p style="margin-top:30px;"><b>Câu hai: Tiểu sử của Lê Quý Đôn, hãy nhận xét về tinh thần học tập và ý chí vươn lên của ông?</b></p>
+        <textarea class="so-văn-bản" rows="3" placeholder="Ghi chép nhận xét..."></textarea>
+        <button class="btn-action" onclick="reveal('ans2')">HIỆN ĐÁP ÁN</button>
+        <div id="ans2" class="ink-reveal">
+            <b>Đáp án:</b> Ông có tinh thần "học không biết mỏi", kết hợp thiên tư thông minh tuyệt đỉnh với sự cần cù hiếm thấy. Dù ở vị trí nào, ông vẫn luôn đọc rộng, ghi chép tỉ mỉ, thể hiện ý chí vươn lên không ngừng để cống hiến tri thức cho dân tộc.
+        </div>
+    </div>
+
+    <div id="exercise" class="page">
+        <button onclick="nav('menu', 'flip')" style="background:none; border:none; color:var(--gold); cursor:pointer; font-weight:bold;">◀ Quay lại</button>
+        <h3 style="color:var(--royal-red); text-align:center;">KHẢO HẠCH KHOA BẢNG</h3>
+        
+        <div class="quiz-card">
+            <p><b>Câu 1: Lê Quý Đôn đỗ Bảng nhãn khi bao nhiêu tuổi?</b></p>
+            <div class="quiz-option" onclick="ans(this, false)">18 tuổi</div>
+            <div class="quiz-option" onclick="ans(this, true)">26 tuổi</div>
+            <div class="quiz-option" onclick="ans(this, false)">30 tuổi</div>
+        </div>
+
+        <div class="quiz-card">
+            <p><b>Câu 2: Quê hương của Lê Quý Đôn thuộc tỉnh Thái Bình. Đúng hay Sai?</b></p>
+            <div class="quiz-option" onclick="ans(this, true)">ĐÚNG</div>
+            <div class="quiz-option" onclick="ans(this, false)">SAI</div>
+        </div>
+
+        <div class="quiz-card">
+            <p><b>Câu 3: Cha của Lê Quý Đôn là Tiến sĩ Lê Phú Thứ. Đúng hay Sai?</b></p>
+            <div class="quiz-option" onclick="ans(this, true)">ĐÚNG</div>
+            <div class="quiz-option" onclick="ans(this, false)">SAI</div>
+        </div>
+
+        <div class="quiz-card">
+            <p><b>Câu 4: Tác phẩm nào dưới đây của Lê Quý Đôn?</b></p>
+            <div class="quiz-option" onclick="ans(this, true)">Vân đài loại ngữ</div>
+            <div class="quiz-option" onclick="ans(this, false)">Lịch triều hiến chương loại chí</div>
+            <div class="quiz-option" onclick="ans(this, false)">Đại Việt sử ký toàn thư</div>
+        </div>
+    </div>
+</div>
+
+<audio id="sfx-start" src="https://www.soundjay.com/misc/sounds/hand-bell-1.mp3"></audio>
+<audio id="sfx-flip" src="https://www.soundjay.com/misc/sounds/paper-flip-1.mp3"></audio>
+<audio id="sfx-correct" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+<audio id="sfx-wrong" src="https://www.soundjay.com/misc/sounds/button-10.mp3"></audio>
+
+<script>
+    function nav(id, type) {
+        if(type === 'start') document.getElementById('sfx-start').play().catch(()=>{});
+        else document.getElementById('sfx-flip').play().catch(()=>{});
+        
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function reveal(id) {
+        document.getElementById('sfx-correct').play().catch(()=>{});
+        document.getElementById(id).style.display = 'block';
+    }
+
+    function ans(btn, isCorrect) {
+        if (isCorrect) {
+            btn.classList.add('correct');
+            document.getElementById('sfx-correct').play().catch(()=>{});
+        } else {
+            btn.classList.add('wrong');
+            document.getElementById('sfx-wrong').play().catch(()=>{});
+            setTimeout(() => btn.classList.remove('wrong'), 500);
+        }
+    }
+</script>
+
+</body>
+</html>
